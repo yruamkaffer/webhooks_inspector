@@ -1,0 +1,63 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Panel, Group, Separator } from "react-resizable-panels";
+import { Sidebar } from "../components/sidebar";
+import { WebhookDetailHeader } from "../components/webhook-detail-header";
+import { SectionTitle } from './../components/section-title';
+import { SectionDataTable } from "../components/section-data-table";
+import { CodeBlock } from './../components/ui/code-block';
+
+export const Route = createFileRoute("/")({
+	component: Index,
+});
+
+function Index() {
+
+	const overviewData = [
+		{ key: 'Method', value: "POST" },
+		{ key: 'Status Code', value: "200" },
+		{ key: 'Content Type', value: "application/json" },
+		{ key: 'Content-Length', value: "2468 bytes" },
+
+	]
+
+	return (
+		<div className="h-screen bg-zinc-900">
+			<Group orientation="horizontal">
+				<Panel defaultSize="20%" minSize="15%" maxSize="40%">
+					<Sidebar />
+				</Panel>
+
+				<Separator className="bg-zinc-700 hover:bg-zinc-600 w-px transition-colors duration-150" />
+
+				<Panel defaultSize="80%" minSize="60%">
+					<div className="flex h-full flex-col">
+						<WebhookDetailHeader />
+						<div className=" flex-1 overflow-y-auto">
+							<div className="space-y-6 p-6">
+								<div className="space-y-y">
+									<SectionTitle>Request Overview</SectionTitle>
+									<SectionDataTable data={overviewData} />
+								</div>
+
+								<div className="space-y-y">
+									<SectionTitle>Query Parameters</SectionTitle>
+									<SectionDataTable data={overviewData} />
+								</div>
+
+								<div className="space-y-y">
+									<SectionTitle>Headers</SectionTitle>
+									<SectionDataTable data={overviewData} />
+								</div>
+
+								<div className="space-y-y">
+									<SectionTitle>Request Body</SectionTitle>
+									<CodeBlock code={JSON.stringify(overviewData, null, 2)} />
+								</div>
+							</div>
+						</div>
+					</div>
+				</Panel>
+			</Group>
+		</div>
+	);
+}
