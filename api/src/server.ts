@@ -13,6 +13,7 @@ import { env } from './env.js'
 import { getWebhook } from './routes/get-webhook.js'
 import { deleteWebhook } from './routes/delete-webhook.js'
 import { captureWebhook } from './routes/capture-webhook.js'
+import { generateHandler } from './routes/generate-handler.js'
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -44,8 +45,35 @@ app.register(listWebhooks)
 app.register(getWebhook)
 app.register(deleteWebhook)
 app.register(captureWebhook)
+app.register(generateHandler)
 
-app.listen({ port: env.PORT, host: '0.0.0.0' }).then(() => {
-  console.log('HTTP Server running on http://localhost:3333')
-  console.log('Docs available on http://localhost:3333/docs')
-})
+async function start() {
+  try {
+    await app.ready()
+
+    console.log('ROTAS REGISTRADAS:')
+    console.log(app.printRoutes())
+
+    console.log(
+      'Existe POST /api/generate:',
+      app.hasRoute({
+        method: 'POST',
+        url: '/api/generate',
+      }),
+    )
+
+    const address = await app.listen({
+      port: env.PORT,
+      host: '0.0.0.0',
+    })
+
+    console.log(`HTTP Server running on ${address}`)
+    console.log(`Docs available on ${address}/docs`)
+    console.log(`Porta configurada no .env: ${env.PORT}`)
+  } catch (error) {
+    app.log.error(error)
+    process.exit(1)
+  }
+}
+
+void start()
