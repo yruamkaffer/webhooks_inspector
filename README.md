@@ -369,9 +369,9 @@ The AI generation flow:
 
 ## ⚠️ Notes
 
-- The root package is still named `node-react`; consider renaming it to `webhooks-inspector`.
+- The root package is still named `webhooks-inspector`; consider renaming it to `webhooks-inspector`.
 - The front-end currently uses hardcoded local API URLs.
-- The API capture route is `/capture/*`, while the sidebar currently displays `/api/capture/`.
+- The API capture route is `/capture/*`, while the sidebar currently displays `/capture/`.
 - The `queryParams` field exists in the schema and UI, but the capture route should explicitly store query parameters.
 - The generated handler feature requires `GOOGLE_GENERATIVE_AI_API_KEY`.
 - This is a local developer tool and should include authentication/rate limiting before being publicly exposed.
